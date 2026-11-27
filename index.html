@@ -88,6 +88,18 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
 .count{display:flex;gap:.4rem;justify-content:center;align-items:center;font-family:var(--ps);color:var(--ink)}
 .count div{background:var(--ink);color:var(--gold);padding:.7rem .3rem .45rem;min-width:3.5rem;font-size:1.25rem;text-align:center;border:3px solid var(--navy)}
 .count small{display:block;font-size:7px;color:var(--cream);margin-top:.4rem}
+.wish label{display:block;text-align:left;margin-top:.8rem}
+.wish input[type=text],.wish textarea{display:block;width:100%;margin-top:.4rem;padding:.6rem .7rem;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;resize:vertical}
+.wish input[type=text]:focus,.wish textarea:focus{outline:3px solid var(--rose);outline-offset:1px}
+.wl{max-height:22rem;overflow-y:auto;margin-top:.7rem;padding:.4rem .4rem 0 0;text-align:left;border-top:3px solid var(--ink)}
+.wi{display:flex;gap:.6rem;padding:.7rem 0;border-bottom:2px dashed #2a242355}
+.wi:last-child{border-bottom:0}
+.wi .av{flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;border:3px solid var(--ink);background:var(--c,#a9bf8a);font-family:var(--ps);font-size:10px}
+.wi .bd{min-width:0;flex:1}
+.wi b{font-family:var(--ps);font-size:9px;line-height:1.8;font-weight:400;word-break:break-word}
+.wi small{opacity:.6;font-size:.75rem;margin-left:.4rem;white-space:nowrap}
+.wi p{margin-top:.15rem;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
+.wish .st{font-size:.85rem;min-height:1.3em;margin-top:.6rem}
 .acc{margin:.8rem 0;padding:.7rem;background:#fff;border:3px solid var(--ink)}
 .acc .num{font-family:var(--ps);font-size:12px;margin:.4rem 0;letter-spacing:.05em}
 .copied{font-size:.85rem;min-height:1.3em;margin-top:.5rem}
@@ -204,12 +216,22 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
   </div></div>
  </section>
 
- <section class="foot">
-  <div class="wrap"><div class="pb yl">
-   <p class="lb">Konfirmasi kehadiran</p>
-   <p class="sm" style="margin-top:.6rem">Mohon konfirmasi kehadiran Anda sebelum 5 Januari 2027.</p>
-   <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Konfirmasi di sini</a>
+ <section>
+  <div class="wrap wish"><div class="pb yl">
+   <h2>Doa &amp; ucapan</h2>
+   <p class="sm">Tuliskan doa dan ucapan terbaik Anda untuk kami.</p>
+   <label class="lb" for="wishName">Nama</label>
+   <input id="wishName" type="text" maxlength="60" autocomplete="name" placeholder="Nama Anda">
+   <label class="lb" for="wishText">Doa &amp; ucapan</label>
+   <textarea id="wishText" rows="3" maxlength="500" placeholder="Tulis doa dan ucapan di sini"></textarea>
+   <button class="btn" id="wishBtn" type="button">Kirim</button>
+   <p class="st" id="wishSt" role="status"></p>
+   <p class="sm it" id="wishNote" style="display:none;text-align:left;margin-top:.4rem">Mode percobaan: ucapan hanya tampil di perangkat ini.</p>
+   <div class="wl" id="wishList" tabindex="0" aria-live="polite" aria-label="Daftar doa dan ucapan"><p class="sm">Memuat ucapan...</p></div>
   </div></div>
+ </section>
+
+ <section class="foot">
   <div id="ft"></div>
   <p class="nm">Zain &amp; Devia</p>
   <p class="sm it" style="margin-top:.3rem">Terima kasih atas doa dan kehadiran Anda.</p>
@@ -218,7 +240,7 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
 
 <script>
 /* ====== PENGATURAN ====== */
-const CFG={date:"2027-01-12",time:"11:00",wa:"6281234567890",song:"music.mp3",cover:"music_cover.mp3"}; // nama file audio di repo (satu folder dengan index.html): song = lagu utama, cover = backsound sampul
+const CFG={date:"2027-01-12",time:"11:00",song:"music.mp3",cover:"music_cover.mp3",fb:{project:"",key:"",col:"wishes"}}; // nama file audio di repo (satu folder dengan index.html): song = lagu utama, cover = backsound sampul
 /* ======================== */
 const $=s=>document.querySelector(s);
 
@@ -347,7 +369,51 @@ const target=new Date(`${CFG.date}T${CFG.time}:00+07:00`);
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(b.dataset.copy);$("#copied").textContent="Nomor rekening disalin."}
  catch(e){$("#copied").textContent="Gagal menyalin. Salin nomor secara manual."}});
-$("#rsvp").href=`https://wa.me/${CFG.wa}?text=`+encodeURIComponent(`Assalamualaikum, saya ${to||"Tamu"} mengonfirmasi kehadiran di pernikahan Zain & Devia pada 12 Januari 2027.`);
+
+// Doa & ucapan (Firestore REST bila CFG.fb diisi; jika tidak, tersimpan lokal di perangkat)
+const FB=CFG.fb||{},shared=!!(FB.project&&FB.key),WCOL=FB.col||"wishes";
+const wn=$("#wishName"),wt=$("#wishText"),ws=$("#wishSt"),wl=$("#wishList"),wb=$("#wishBtn");
+if(to)wn.value=to;if(!shared)$("#wishNote").style.display="";
+const API=`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/${WCOL}`;
+const LS="wishes_zain_devia",AVC=["#e58ca3","#e8b84a","#a9bf8a","#ffe3ea","#cfe8b8"];
+const ls={get(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}},set(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}};
+const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000);if(s<60)return"baru saja";if(s<3600)return Math.floor(s/60)+" menit lalu";if(s<86400)return Math.floor(s/3600)+" jam lalu";return Math.floor(s/86400)+" hari lalu"};
+function wInfo(t){wl.textContent="";const p=document.createElement("p");p.className="sm";p.style.padding=".6rem 0";p.textContent=t;wl.appendChild(p)}
+function wRender(items){
+ if(!items.length)return wInfo("Belum ada ucapan. Jadilah yang pertama.");
+ wl.textContent="";
+ items.forEach(w=>{
+  const d=document.createElement("div");d.className="wi";
+  const av=document.createElement("div");av.className="av";av.textContent=(w.name.trim()[0]||"?").toUpperCase();av.style.setProperty("--c",AVC[(w.name.charCodeAt(0)||0)%AVC.length]);
+  const bd=document.createElement("div");bd.className="bd";
+  const b=document.createElement("b");b.textContent=w.name;
+  const m=document.createElement("small");m.textContent=ago(w.ts);
+  const p=document.createElement("p");p.textContent=w.msg;
+  const h=document.createElement("div");h.append(b,m);bd.append(h,p);d.append(av,bd);wl.appendChild(d)})}
+async function wLoad(){
+ if(!shared)return wRender(ls.get());
+ try{
+  const r=await fetch(API+`?key=${FB.key}&pageSize=300`);if(!r.ok)throw new Error(r.status);
+  const j=await r.json();
+  wRender((j.documents||[]).map(d=>{const f=d.fields||{};return{name:(f.name||{}).stringValue||"Tamu",msg:(f.msg||{}).stringValue||"",ts:Date.parse(d.createTime)}}).sort((x,y)=>y.ts-x.ts));
+ }catch(e){wInfo("Ucapan belum dapat dimuat. Coba muat ulang halaman.")}}
+wb.onclick=async()=>{
+ const name=wn.value.trim()||"Tamu",msg=wt.value.trim();
+ if(!msg){ws.textContent="Tulis doa dan ucapan terlebih dahulu.";wt.focus();return}
+ wb.disabled=true;ws.textContent="Mengirim...";
+ try{
+  if(shared){
+   const r=await fetch(API+`?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{name:{stringValue:name},msg:{stringValue:msg},ts:{timestampValue:new Date().toISOString()}}})});
+   if(!r.ok)throw new Error(r.status);
+   ws.textContent="Terima kasih, doa dan ucapan Anda sudah terkirim.";
+  }else{
+   const a=ls.get();a.unshift({name,msg,ts:Date.now()});ls.set(a);
+   ws.textContent="Terima kasih, doa dan ucapan Anda sudah terkirim.";
+  }
+  wt.value="";await wLoad();wl.scrollTop=0;
+ }catch(e){ws.textContent="Gagal mengirim. Coba lagi."}
+ wb.disabled=false};
+wLoad();
 
 /* ---------- confetti piksel ---------- */
 const COL=["#e58ca3","#e8b84a","#a9bf8a","#ffffff","#2e3a73"];
