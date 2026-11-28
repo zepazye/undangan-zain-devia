@@ -91,6 +91,20 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
 .wish label{display:block;text-align:left;margin-top:.8rem}
 .wish input[type=text],.wish textarea{display:block;width:100%;margin-top:.4rem;padding:.6rem .7rem;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;resize:vertical}
 .wish input[type=text]:focus,.wish textarea:focus{outline:3px solid var(--rose);outline-offset:1px}
+/* cerita kami */
+.stt{text-align:center;margin-bottom:.2rem}
+.ph{text-align:left}
+.ph .yr{display:inline-block;font-family:var(--ps);font-size:8px;line-height:1.6;background:var(--ink);color:var(--gold);padding:.45rem .6rem}
+.ph h3{font-family:var(--ps);font-size:11px;line-height:1.8;font-weight:400;margin:.5rem 0 0}
+.ph .hd{display:flex;align-items:center;gap:.9rem}
+.ph .ill{flex:none;height:auto;image-rendering:pixelated}
+.ph p.tx{font-size:1rem;line-height:1.6;margin-top:.8rem}
+.wish .chip{position:relative;display:inline-block;margin:0}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:.5rem .9rem;border:3px solid var(--ink);background:#fff;font-size:.95rem}
+.chip input:checked+span{background:var(--gold)}
+.chip input:focus-visible+span{outline:3px solid var(--rose);outline-offset:1px}
+.att{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
 .wl{max-height:22rem;overflow-y:auto;margin-top:.7rem;padding:.4rem .4rem 0 0;text-align:left;border-top:3px solid var(--ink)}
 .wi{display:flex;gap:.6rem;padding:.7rem 0;border-bottom:2px dashed #2a242355}
 .wi:last-child{border-bottom:0}
@@ -167,15 +181,23 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
   </div></div>
  </section>
 
- <section>
-  <div class="wrap"><div class="pb mt">
-   <h2>Cerita Cinta Kami</h2>
-   <div class="tl">
-    <p><span class="lb">Bab 1 · Sore berhujan</span>Hujan turun deras di sore itu. Zain dan Devia sama-sama berhenti di sebuah teras untuk berteduh, dan menemukan seekor kucing oren yang basah kuyup meringkuk di pojok. Mereka menolongnya bersama-sama.</p>
-    <p><span class="lb">Bab 2 · Si Oren</span>Kucing itu mereka beri nama Oren. Dari urusan makanan dan tempat tidur Oren, obrolan pun merembet ke buku, teh hangat, dan mimpi-mimpi kecil yang ternyata banyak samanya.</p>
-    <p><span class="lb">Bab 3 · Yakin</span>Waktu berjalan, dan hati semakin mantap. Zain datang bersama keluarganya untuk meminang Devia, dan restu orang tua pun mengalir dengan senyum.</p>
-    <p><span class="lb">Bab 4 · Hari bahagia</span>Pada 12 Januari 2027, dua keluarga akan bersatu. Oren sudah siap duduk manis di antara kami berdua.</p>
-   </div>
+  <section class="story">
+  <h2 class="stt">Cerita cinta kami</h2>
+  <div class="wrap" style="margin-top:1.3rem"><div class="pb pk ph">
+   <div class="hd"><img class="ill" id="ill1" alt="Ikon pantai: tempat Zain dan Via pertama bertemu" style="width:78px"><div><span class="yr">2022</span><h3>Pertemuan di pantai</h3></div></div>
+   <p class="tx">Kisah Zain dan Via berawal dari pertemuan pertama mereka dalam sebuah acara camping di pantai pada tahun 2022. Sejak pertemuan itu, Zain sudah menaruh kekaguman pada Via—perasaan sederhana yang diam-diam tumbuh menjadi sesuatu yang sulit dijelaskan. Namun, tidak ada yang berlanjut di antara keduanya. Mereka hanya menjadi teman biasa yang bahkan sangat jarang berinteraksi, sibuk menjalani jalan hidup masing-masing. Zain pun memilih menyimpan rasanya dalam diam karena saat itu belum berniat menjalin hubungan yang serius.</p>
+  </div></div>
+  <div class="wrap" style="margin-top:1.3rem"><div class="pb mt ph">
+   <div class="hd"><img class="ill" id="ill2" alt="Ikon dua hati terhubung benang merah: takdir yang mempertemukan kembali" style="width:96px"><div><span class="yr">2024</span><h3>Takdir mempertemukan kembali</h3></div></div>
+   <p class="tx">Takdir kemudian mempertemukan mereka kembali pada tahun 2024. Di tengah ikhtiar Zain mencari pekerjaan ke berbagai tempat, atas izin Allah SWT ia diterima bekerja di Pondok Qur’an Alima—tempat Via mondok. Tanpa pernah direncanakan sebelumnya, pertemuan itu membuat keduanya kembali sering berinteraksi, dan Zain menyadari bahwa perasaan yang dulu pernah ia simpan ternyata masih tetap sama.</p>
+  </div></div>
+  <div class="wrap" style="margin-top:1.3rem"><div class="pb yl ph">
+   <div class="hd"><img class="ill" id="ill3" alt="Ikon surat bersegel hati: niat tulus Zain untuk menikahi Via" style="width:102px"><div><span class="yr">Awal 2026</span><h3>Niat tulus dan tantangan</h3></div></div>
+   <p class="tx">Hingga pada awal tahun 2026, Zain memberanikan diri mengutarakan niat tulusnya untuk mengajak Via menikah. Via tidak langsung mengiyakan, melainkan memberi jawaban singkat: jika memang serius, sampaikan langsung kepada Ustadz Hamid selaku guru mereka di Pondok Qur’an Alima. Bagi Zain, kalimat itu terasa seperti sebuah tantangan kesungguhan. Karena tak sedikit pun ada niat bermain-main, dalam waktu kurang dari 48 jam Zain langsung menghadap Ustadz Hamid—sebuah langkah cepat yang sempat membuat Via terkejut.</p>
+  </div></div>
+  <div class="wrap" style="margin-top:1.3rem"><div class="pb sg ph">
+   <div class="hd"><img class="ill" id="ill4" alt="Ikon sepasang cincin: restu menuju pernikahan" style="width:90px"><div><span class="yr">Menuju hari bahagia</span><h3>Restu dan keyakinan</h3></div></div>
+   <p class="tx">Setelah melalui proses pendampingan yang panjang bersama Ustadz Hamid, di tengah rasa harap dan ketidakpastian apakah langkahnya akan berujung restu, keyakinan itu akhirnya menemukan jalannya. Zain berhasil meyakinkan hati Via, dan keduanya sepakat melangkah bersama menuju ikatan suci pernikahan.</p>
   </div></div>
  </section>
 
@@ -219,14 +241,19 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
  <section>
   <div class="wrap wish"><div class="pb yl">
    <h2>Doa &amp; ucapan</h2>
-   <p class="sm">Tuliskan doa dan ucapan terbaik Anda untuk kami.</p>
+   <p class="sm">Mohon konfirmasi kehadiran Anda dan tuliskan doa serta ucapan terbaik untuk kami.</p>
    <label class="lb" for="wishName">Nama</label>
    <input id="wishName" type="text" maxlength="60" autocomplete="name" placeholder="Nama Anda">
+   <p class="lb" id="attLbl" style="margin-top:.8rem;text-align:left">Konfirmasi kehadiran</p>
+   <div class="att" role="radiogroup" aria-labelledby="attLbl">
+    <label class="chip"><input type="radio" name="att" value="Hadir"><span>Hadir</span></label>
+    <label class="chip"><input type="radio" name="att" value="Tidak hadir"><span>Tidak hadir</span></label>
+   </div>
    <label class="lb" for="wishText">Doa &amp; ucapan</label>
    <textarea id="wishText" rows="3" maxlength="500" placeholder="Tulis doa dan ucapan di sini"></textarea>
    <button class="btn" id="wishBtn" type="button">Kirim</button>
    <p class="st" id="wishSt" role="status"></p>
-   <p class="sm it" id="wishNote" style="display:none;text-align:left;margin-top:.4rem">Mode percobaan: ucapan hanya tampil di perangkat ini.</p>
+   <p class="sm it" id="wishNote" style="display:none;text-align:left;margin-top:.4rem">Mode percobaan: data belum terhubung ke Google Sheet, hanya tersimpan di perangkat ini.</p>
    <div class="wl" id="wishList" tabindex="0" aria-live="polite" aria-label="Daftar doa dan ucapan"><p class="sm">Memuat ucapan...</p></div>
   </div></div>
  </section>
@@ -240,7 +267,7 @@ h2{font-family:var(--ps);font-size:12px;line-height:1.8;margin-bottom:.7rem;font
 
 <script>
 /* ====== PENGATURAN ====== */
-const CFG={date:"2027-01-12",time:"11:00",song:"music.mp3",cover:"music_cover.mp3",fb:{project:"",key:"",col:"wishes"}}; // nama file audio di repo (satu folder dengan index.html): song = lagu utama, cover = backsound sampul
+const CFG={date:"2027-01-12",time:"11:00",song:"music.mp3",cover:"music_cover.mp3",sheet:""}; // nama file audio di repo (satu folder dengan index.html): song = lagu utama, cover = backsound sampul
 /* ======================== */
 const $=s=>document.querySelector(s);
 
@@ -294,6 +321,32 @@ const FL=asc(["..kkk..",".kkkkk.","kkyyykk","kkyyykk",".kkkkk.","..kkk..","...l.
 const HR=asc([".kk.kk.","kkwkkkk","kkkkkkk",".kkkkk.","..kkk..","...k..."]);
 const ST=asc(["..y..",".yyy.","yyyyy",".yyy.","..y.."]);
 const IFL=uri(FL),IHR=uri(HR),IST=uri(ST),ICT=uri(K);
+/* ---------- ikon cerita (piksel) ---------- */
+Object.assign(C,{v:'#4f8fb8',V:'#9cd0e6',e:'#ecd9a6'});
+const bl=(G,S,x,y)=>S.g.forEach((r,j)=>r.forEach((c,i)=>{if(c&&G.g[y+j]&&x+i>=0&&x+i<G.W)G.g[y+j][x+i]=c}));
+const ring=(G,cx,cy,R,r,c)=>{for(let y=Math.floor(cy-R);y<=Math.ceil(cy+R);y++)for(let x=Math.floor(cx-R);x<=Math.ceil(cx+R);x++){const d=(x-cx)**2+(y-cy)**2;if(d<=R*R&&d>=r*r)px(G,x,y,c)}};
+const DG={'4':["1.1","1.1","111","..1","..1"],'8':["111","1.1","111","1.1","111"]};
+const txt=(G,s,x,y,c)=>{[...s].forEach(ch=>{const m=DG[ch];m.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1'&&G.g[y+j])G.g[y+j][x+i]=c}));x+=m[0].length+1})};
+function ic1(){const G=mk(28,24); // pantai
+ el(G,19,5,4,4,'y');
+ rc(G,0,14,25,4,'v');rc(G,3,15,3,1,'V');rc(G,13,16,4,1,'V');rc(G,19,14,3,1,'V');
+ el(G,12,19,13,3,'e');
+ [[8,17],[8,16],[9,15],[9,14],[9,13],[10,12],[10,11],[10,10]].forEach(([x,y])=>px(G,x,y,'g'));
+ rc(G,5,8,5,2,'l');rc(G,11,7,6,2,'l');rc(G,3,9,3,1,'l');rc(G,15,9,3,1,'l');rc(G,9,6,3,2,'l');
+ ol(G,'o');return G}
+function ic2(){const G=mk(32,14); // benang merah takdir
+ rc(G,8,5,16,1,'m');rc(G,13,3,3,5,'m');rc(G,17,3,3,5,'m');rc(G,16,5,1,1,'m');px(G,14,8,'m');px(G,18,8,'m');
+ ol(G,'o');bl(G,HR,0,2);bl(G,HR,23,2);return G}
+function ic3(){const G=mk(34,22); // surat niat bersegel hati
+ rc(G,2,6,26,14,'c');
+ for(let i=0;i<13;i++){const y=6+Math.round(i*0.6);px(G,2+i,y,'C');px(G,27-i,y,'C')}
+ rc(G,2,19,26,1,'C');
+ ol(G,'o');bl(G,HR,11,10);bl(G,ST,26,0);return G}
+function ic4(){const G=mk(30,20); // cincin
+ ring(G,9,11,7,5,'y');ring(G,19,11,7,5,'N');
+ for(let y=11;y<=18;y++)for(let x=12;x<=16;x++){const d=(x-9)**2+(y-11)**2;if(d<=49&&d>=25)px(G,x,y,'y')}
+ [[9,2],[8,3],[9,3],[10,3],[9,4]].forEach(([x,y])=>px(G,x,y,'w'));
+ ol(G,'o');return G}
 
 /* ---------- adegan sampul ---------- */
 const r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
@@ -308,7 +361,7 @@ s+=`<g id="cp">${dr(A,205,115,5)}</g><g id="kt">${dr(K,312,276,3)}</g>`;
 s+=`<g class="blink">${dr(HR,326,92,4)}</g>${dr(HR,210,100,3)}${dr(HR,455,104,3)}<g class="tw2">${dr(ST,70,120,4)}${dr(ST,590,130,4)}${dr(ST,40,210,3)}</g>`;
 s+=`<g id="mw" style="display:none">${r(296,236,88,30,'#fffaf0')}${r(292,240,4,22,'#2a2423')}${r(384,240,4,22,'#2a2423')}${r(296,234,88,4,'#2a2423')}${r(296,264,88,4,'#2a2423')}<text x="340" y="257" text-anchor="middle" style="font-family:'Pixelify Sans',monospace;font-size:18px;font-weight:600;fill:#2a2423">Meong!</text></g>`;
 s+='</g>';
-$("#scene").innerHTML=s;
+$("#scene").innerHTML=s;[ic1,ic2,ic3,ic4].forEach((f,i)=>{$("#ill"+(i+1)).src=uri(f())});
 $("#kt").addEventListener("click",()=>{const m=$("#mw");m.style.display="";setTimeout(()=>m.style.display="none",1100)});
 $("#ft").innerHTML=`<svg viewBox="0 0 ${A.W+20} ${A.H}" shape-rendering="crispEdges" role="img" aria-label="Pengantin dan kucing oren">${rects(A)}<g transform="translate(57 25)">${rects(K)}</g></svg>`;
 
@@ -370,11 +423,10 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
  try{await navigator.clipboard.writeText(b.dataset.copy);$("#copied").textContent="Nomor rekening disalin."}
  catch(e){$("#copied").textContent="Gagal menyalin. Salin nomor secara manual."}});
 
-// Doa & ucapan (Firestore REST bila CFG.fb diisi; jika tidak, tersimpan lokal di perangkat)
-const FB=CFG.fb||{},shared=!!(FB.project&&FB.key),WCOL=FB.col||"wishes";
+// Doa & ucapan -> Google Sheet (Apps Script). Jika CFG.sheet kosong: mode percobaan (hanya di perangkat ini)
+const SHEET=(CFG.sheet||"").trim(),shared=!!SHEET;
 const wn=$("#wishName"),wt=$("#wishText"),ws=$("#wishSt"),wl=$("#wishList"),wb=$("#wishBtn");
 if(to)wn.value=to;if(!shared)$("#wishNote").style.display="";
-const API=`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/${WCOL}`;
 const LS="wishes_zain_devia",AVC=["#e58ca3","#e8b84a","#a9bf8a","#ffe3ea","#cfe8b8"];
 const ls={get(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}},set(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}};
 const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000);if(s<60)return"baru saja";if(s<3600)return Math.floor(s/60)+" menit lalu";if(s<86400)return Math.floor(s/3600)+" jam lalu";return Math.floor(s/86400)+" hari lalu"};
@@ -384,35 +436,32 @@ function wRender(items){
  wl.textContent="";
  items.forEach(w=>{
   const d=document.createElement("div");d.className="wi";
-  const av=document.createElement("div");av.className="av";av.textContent=(w.name.trim()[0]||"?").toUpperCase();av.style.setProperty("--c",AVC[(w.name.charCodeAt(0)||0)%AVC.length]);
+  const av=document.createElement("div");av.className="av";av.textContent=(String(w.name).trim()[0]||"?").toUpperCase();av.style.setProperty("--c",AVC[(String(w.name).charCodeAt(0)||0)%AVC.length]);
   const bd=document.createElement("div");bd.className="bd";
   const b=document.createElement("b");b.textContent=w.name;
   const m=document.createElement("small");m.textContent=ago(w.ts);
   const p=document.createElement("p");p.textContent=w.msg;
   const h=document.createElement("div");h.append(b,m);bd.append(h,p);d.append(av,bd);wl.appendChild(d)})}
+let wItems=[];
 async function wLoad(){
- if(!shared)return wRender(ls.get());
+ if(!shared){wItems=ls.get();return wRender(wItems)}
  try{
-  const r=await fetch(API+`?key=${FB.key}&pageSize=300`);if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
-  wRender((j.documents||[]).map(d=>{const f=d.fields||{};return{name:(f.name||{}).stringValue||"Tamu",msg:(f.msg||{}).stringValue||"",ts:Date.parse(d.createTime)}}).sort((x,y)=>y.ts-x.ts));
+  const r=await fetch(SHEET+(SHEET.includes("?")?"&":"?")+"action=list");if(!r.ok)throw new Error(r.status);
+  const j=await r.json();if(!j.ok)throw new Error("gagal");
+  wItems=(j.items||[]).sort((x,y)=>y.ts-x.ts);wRender(wItems);
  }catch(e){wInfo("Ucapan belum dapat dimuat. Coba muat ulang halaman.")}}
 wb.onclick=async()=>{
- const name=wn.value.trim()||"Tamu",msg=wt.value.trim();
+ const name=wn.value.trim()||"Tamu",msg=wt.value.trim(),at=document.querySelector('input[name=att]:checked');
+ if(!at){ws.textContent="Pilih konfirmasi kehadiran terlebih dahulu.";return}
  if(!msg){ws.textContent="Tulis doa dan ucapan terlebih dahulu.";wt.focus();return}
  wb.disabled=true;ws.textContent="Mengirim...";
  try{
-  if(shared){
-   const r=await fetch(API+`?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{name:{stringValue:name},msg:{stringValue:msg},ts:{timestampValue:new Date().toISOString()}}})});
-   if(!r.ok)throw new Error(r.status);
-   ws.textContent="Terima kasih, doa dan ucapan Anda sudah terkirim.";
-  }else{
-   const a=ls.get();a.unshift({name,msg,ts:Date.now()});ls.set(a);
-   ws.textContent="Terima kasih, doa dan ucapan Anda sudah terkirim.";
-  }
-  wt.value="";await wLoad();wl.scrollTop=0;
- }catch(e){ws.textContent="Gagal mengirim. Coba lagi."}
- wb.disabled=false};
+  if(shared){await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name,att:at.value,msg})})}
+  else{const a=ls.get();a.unshift({name,msg,att:at.value,ts:Date.now()});ls.set(a)}
+  wItems=[{name,msg,ts:Date.now()},...wItems];wRender(wItems);
+  wt.value="";wl.scrollTop=0;ws.textContent="Terima kasih, konfirmasi dan doa Anda sudah terkirim.";
+  setTimeout(()=>{wb.disabled=false},4000);
+ }catch(e){ws.textContent="Gagal mengirim. Coba lagi.";wb.disabled=false}};
 wLoad();
 
 /* ---------- confetti piksel ---------- */
